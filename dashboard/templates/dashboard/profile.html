@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang=" en">
+<head>
+      <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Profile</title>
+    <body>
+        <h1>{{ user.username }}'s Profile</h1>
+        <p><strong>Bio:</strong>{{ profile.bio }}</p>
+        <p><strong>Location:</strong> {{ profile.location }}</p>
+         <p><strong>Twitter:</strong> <a href="{{  profile.twitter_link }}">{{ profile.twitter_link }}</a></p>
+         <p><strong>Instagram:</strong><a href="{{ profile.instagram_link }}">{{ profile.instagram_link }}</a></p>
+         <a href="{% url 'edit_profile' %}">Edit Profile</a>
+
+         <a href="{% url 'dashboard' %}">Back to Dashboard</a> |
+         <a href="{% url 'logout' %}">Logout</a>
+    </body>
+</head>
+</html>

@@ -1,0 +1,75 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Dashboard | Social Media{% endblock %}
+
+{% block content %}
+  <h1 class="text-center mb-4">Welcome, {{ user.username }} 👋</h1>
+
+  <!-- Analytics Section -->
+  <div class="card p-4 mb-5">
+    <h3 class="mb-3">📊 Social Media Summary</h3>
+    <div class="row text-center">
+      <div class="col-md-3"><h5>Total Tweets</h5><p class="fw-bold">{{ total_tweets }}</p></div>
+      <div class="col-md-3"><h5>Instagram Posts</h5><p class="fw-bold">{{ total_instagram_posts }}</p></div>
+      <div class="col-md-3"><h5>Total Likes</h5><p class="fw-bold">{{ total_likes }}</p></div>
+      <div class="col-md-3"><h5>Engagement</h5><p class="fw-bold">{{ total_engagement }}</p></div>
+    </div>
+  </div>
+
+  <!-- Twitter Feed -->
+  <div class="card p-4 mb-4">
+    <h4 class="mb-3"><i class="bi bi-twitter text-info"></i> Twitter Feed</h4>
+    <ul class="list-group">
+      {% for post in twitter_feed %}
+        <li class="list-group-item">
+          <strong>@{{ post.username }}</strong>: {{ post.tweet }}
+          <div class="text-muted small">
+            ❤️ {{ post.likes }} Likes | 🔁 {{ post.retweets }} Retweets
+          </div>
+        </li>
+      {% empty %}
+        <li class="list-group-item text-muted">No tweets found.</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <!-- Instagram Feed -->
+  <div class="card p-4 mb-4">
+    <h4 class="mb-3"><i class="bi bi-instagram text-danger"></i> Instagram Feed</h4>
+    <div class="row">
+      {% for post in instagram_feed %}
+        <div class="col-md-4 mb-3">
+          <div class="card">
+            <img src="{{ post.image }}" class="card-img-top" alt="Post image">
+            <div class="card-body">
+              <h6>@{{ post.username }}</h6>
+              <p>{{ post.caption }}</p>
+              <p class="text-muted small">❤️ {{ post.likes }} Likes</p>
+            </div>
+          </div>
+        </div>
+      {% empty %}
+        <p class="text-muted">No Instagram posts found.</p>
+      {% endfor %}
+    </div>
+    <!-- Facebook Feed -->
+ 
+<!-- Facebook Feed -->
+<div class="card p-4 mb-4">
+  <h4 class="mb-3"><i class="bi bi-facebook text-primary"></i> Facebook Feed</h4>
+  <ul class="list-group">
+    {% for post in facebook_feed %}
+      <li class="list-group-item">
+        <strong>@{{ post.username }}</strong>: {{ post.post }}
+        <div class="text-muted small">
+          ❤️ {{ post.likes }} Likes | 💬 {{ post.comments }} Comments
+        </div>
+      </li>
+    {% empty %}
+      <li class="list-group-item text-muted">No Facebook posts found.</li>
+    {% endfor %}
+  </ul>
+</div>
+
+  </div>
+{% endblock %}
